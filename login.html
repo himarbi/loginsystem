@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" id="remember" name="remember" value="1">
+            Remember username
+        </label>
+
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message" aria-live="polite"></p>
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+
+    <script>
+    // Get the remembered username from the PHP endpoint.
+    async function fillRememberedUsername() {
+        try {
+            const response = await fetch("remember_username.php");
+            const data = await response.json();
+
+            if (data.username) {
+                document.getElementById("username").value = data.username;
+                document.getElementById("remember").checked = true;
+            }
+        } catch (error) {
+            // The form remains usable if no cookie is available.
+        }
+    }
+
+    fillRememberedUsername();
+
+    document.getElementById("loginForm").addEventListener(
+        "submit", async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(this);
+            formData.append("action", "login");
+
+            const message = document.getElementById("message");
+
+            try {
+                const response = await fetch("auth.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+                message.textContent = data.message;
+
+                if (data.success && data.redirect) {
+                    window.location.href = data.redirect;
+                }
+            } catch (error) {
+                message.textContent =
+                    "Something went wrong. Please try again.";
+            }
+        }
+    );
+    </script>
+</body>
+</html>
