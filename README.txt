@@ -1,3 +1,12 @@
+LOGIN SYSTEM PROJECT - CA236
+========================================
+
+Student Name: Ibrahim Abukar Ahmed
+Student ID: C1230525
+Class: CA236
+
+i used some help from Different Ai models like copilot Chatgpt
+
 
 Project Description
 -------------------
