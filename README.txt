@@ -1,9 +1,3 @@
-LOGIN SYSTEM PROJECT - CA236
-========================================
-
-Student Name: Ibrahim Abukar Ahmed
-Student ID: C1230525
-Class: CA236
 
 Project Description
 -------------------
@@ -45,8 +39,6 @@ Creating an Admin
 Public registration always creates a normal user account. To promote
 an account, run this SQL command in phpMyAdmin:
 
- 
-
 Replace your_username with the account's actual username. Log out and
 log in again so the new role is stored in the session.
 
@@ -61,20 +53,6 @@ How the Features Work
 - The username is indexed in the users table.
 - The optional cookie remembers only the username, never the password.
 - AJAX is implemented with JavaScript fetch().
-
-Testing
--------
-1. Register a new account.
-2. Try registering the same username again.
-3. Log in and confirm that the dashboard opens.
-4. Open dashboard.php without logging in; it should redirect to login.
-5. Try opening admin.php as a normal user; access should be denied.
-6. Promote a test account to admin and log in again.
-7. Confirm that the admin account can open admin.php.
-8. Select Remember username and log in. After logging out, revisit
-   the login page and check that the username is filled in.
-9. Test the 15-minute inactivity timeout.
-10. Run SHOW INDEX FROM users; in MySQL to inspect the index.
 
 Security Note
 -------------
